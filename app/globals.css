@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+button, input, textarea, select {
+  @apply bg-slate-900 text-slate-100 border border-slate-700 rounded-lg;
+}
+
+input:focus, textarea:focus, select:focus, button:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}

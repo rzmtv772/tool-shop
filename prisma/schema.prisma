@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String           @id @default(uuid())
+  username          String           @unique
+  email             String           @unique
+  emailVerified     DateTime?        
+  passwordHash      String?          
+  avatar            String?          
+  bio               String?          @db.VarChar(140)
+  location          String?          
+  website           String?          
+  role              UserRole         @default(USER)
+  twoFactorSecret   String?          
+  twoFactorEnabled  Boolean          @default(false)
+  apiTokenHash      String?          
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  lastLogin         DateTime?        
+  sessions          UserSession[]    
+  oauthAccounts     OAuthAccount[]   
+  emailVerifications EmailVerification[]
+  passwordResets    PasswordReset[]  
+  vendor            Vendor?
+}
+
+enum UserRole {
+  USER
+  VENDOR
+  ADMIN
+}
+
+model UserSession {
+  id          String   @id @default(uuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  refreshToken String   @unique
+  deviceInfo  Json
+  ipAddress   String?
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+}
+
+model OAuthAccount {
+  id             String   @id @default(uuid())
+  user           User     @relation(fields: [userId], references: [id])
+  userId         String
+  provider       OAuthProvider
+  providerUserId String   @unique
+  accessToken    String
+  refreshToken   String?
+  createdAt      DateTime @default(now())
+}
+
+enum OAuthProvider {
+  GITHUB
+  GOOGLE
+}
+
+model EmailVerification {
+  id         String   @id @default(uuid())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  token      String   @unique
+  type       VerificationType
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+}
+
+enum VerificationType {
+  EMAIL_VERIFY
+  MAGIC_LINK
+}
+
+model PasswordReset {
+  id         String   @id @default(uuid())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  token      String   @unique
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+}
+
+model Vendor {
+  id              String   @id @default(uuid())
+  user            User     @relation(fields: [userId], references: [id])
+  userId          String   @unique
+  storeName       String
+  storeSlug       String   @unique
+  description     String?  @db.Text
+  banner          String?
+  verified        Boolean  @default(false)
+  verificationDate DateTime?
+  totalEarnings   Float    @default(0)
+  totalProducts   Int      @default(0)
+  totalDownloads  Int      @default(0)
+  approvalStatus  ApprovalStatus @default(PENDING)
+  rejectionReason String?
+  commissionRate  Float    @default(0.1)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  payout          VendorPayout?
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model VendorPayout {
+  id             String   @id @default(uuid())
+  vendor         Vendor   @relation(fields: [vendorId], references: [id])
+  vendorId       String   @unique
+  stripeConnectId String?
+  totalEarnings  Float    @default(0)
+  totalWithdrawn Float    @default(0)
+  updatedAt      DateTime @updatedAt
+}
