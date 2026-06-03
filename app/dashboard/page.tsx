@@ -1,7 +1,7 @@
 export default async function DashboardPage() {
   return (
     <main className="space-y-6">
-      <section className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+      <section className="animated-card rounded-3xl border border-slate-800 bg-slate-900/70 p-8 liquid-glass">
         <h2 className="text-3xl font-semibold">Dashboard</h2>
         <p className="mt-3 text-slate-400">Your secure workspace for ToolMe account settings, vendor applications, and session management.</p>
       </section>

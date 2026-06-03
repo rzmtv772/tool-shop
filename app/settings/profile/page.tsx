@@ -1,9 +1,9 @@
 export default function ProfileSettingsPage() {
   return (
     <main className="space-y-8">
-      <section className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+      <section className="animated-card rounded-3xl border border-slate-800 bg-slate-900/70 p-8 liquid-glass">
         <h1 className="text-3xl font-semibold">Profile settings</h1>
-        <p className="mt-3 text-slate-400">Update your username, bio, avatar, email, and security settings.</p>
+        <p className="mt-3 text-slate-400">Update your username, bio, avatar, email, and security settings with new glassy controls.</p>
       </section>
       <section className="grid gap-6 md:grid-cols-2">
         <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6">

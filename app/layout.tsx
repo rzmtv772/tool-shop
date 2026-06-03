@@ -21,6 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/dashboard" className="hover:text-white">Dashboard</a>
               <a href="/vendor/apply" className="hover:text-white">Become a Vendor</a>
               <a href="/settings/profile" className="hover:text-white">Profile Settings</a>
+              <a href="/settings/theme" className="hover:text-white">Theme</a>
+              <a href="/settings/advanced" className="hover:text-white">Advanced</a>
             </nav>
           </header>
           {children}

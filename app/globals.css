@@ -18,3 +18,22 @@ input:focus, textarea:focus, select:focus, button:focus {
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
+
+.liquid-glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 80px rgba(15, 23, 42, 0.4);
+}
+
+.animated-card {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+  animation: float-rotate 10s ease-in-out infinite;
+}
+
+@keyframes float-rotate {
+  0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+  50% { transform: translateY(-18px) rotateX(6deg) rotateY(12deg); }
+}

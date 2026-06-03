@@ -8,7 +8,7 @@ export default async function UserProfilePage({ params }: PageProps) {
   const data = await res.json();
   return (
     <main className="space-y-8">
-      <section className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+      <section className="animated-card rounded-3xl border border-slate-800 bg-slate-900/70 p-8 liquid-glass">
         <div className="flex items-center gap-4">
           <div className="h-20 w-20 rounded-full bg-slate-800" />
           <div>
