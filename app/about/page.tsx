@@ -1,25 +1,25 @@
 export default function AboutPage() {
   return (
-    <main className="space-y-8">
-      <section className="animated-card rounded-3xl border border-slate-800 bg-slate-900/70 p-10 liquid-glass">
+    <main className="space-y-12">
+      <section className="rounded-[2rem] border border-slate-800 bg-slate-950/80 p-10 shadow-2xl shadow-slate-950/40 liquid-glass">
         <p className="text-sm uppercase tracking-[0.3em] text-sky-400">About ToolMe</p>
-        <h1 className="mt-3 text-4xl font-semibold text-white">A modern marketplace for creators and vendors</h1>
+        <h1 className="mt-4 text-4xl font-semibold text-white">A marketplace platform built for creators and vendors.</h1>
         <p className="mt-5 max-w-3xl text-slate-300">
-          ToolMe was built to provide a polished vendor and creator experience with gamified profiles, verified stores, and secure login flows. Every page uses 3D motion and glassmorphism for a premium interface.
+          ToolMe is designed to help digital makers launch storefronts, onboard customers, and manage vendor approvals with the look and feel of a real SaaS product.
         </p>
       </section>
       <section className="grid gap-6 md:grid-cols-3">
-        <article className="liquid-glass rounded-3xl border border-slate-800 p-6">
-          <h2 className="text-xl font-semibold">Mission</h2>
-          <p className="mt-3 text-slate-300">Connect makers with customers through trusted storefronts and seamless authentication.</p>
+        <article className="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 liquid-glass">
+          <h2 className="text-xl font-semibold text-white">Our mission</h2>
+          <p className="mt-4 text-slate-300">Create a trusted space for vendors to sell services and products with frictionless login and professional presentation.</p>
         </article>
-        <article className="liquid-glass rounded-3xl border border-slate-800 p-6">
-          <h2 className="text-xl font-semibold">Experience</h2>
-          <p className="mt-3 text-slate-300">Enjoy animated components, liquid glass panels, and responsive layouts across every page.</p>
+        <article className="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 liquid-glass">
+          <h2 className="text-xl font-semibold text-white">Our promise</h2>
+          <p className="mt-4 text-slate-300">Deliver a modern interface, fast onboarding, and a secure auth system that users can rely on.</p>
         </article>
-        <article className="liquid-glass rounded-3xl border border-slate-800 p-6">
-          <h2 className="text-xl font-semibold">Support</h2>
-          <p className="mt-3 text-slate-300">We keep vendor tools simple, secure, and beautiful so creators can focus on selling great products.</p>
+        <article className="rounded-3xl border border-slate-800 bg-slate-900/90 p-8 liquid-glass">
+          <h2 className="text-xl font-semibold text-white">Our approach</h2>
+          <p className="mt-4 text-slate-300">Combine marketplace workflows with smooth vendor management, public profiles, and real admin control pages.</p>
         </article>
       </section>
     </main>
